@@ -365,6 +365,7 @@ class OpenGrid {
     }
 
     updateColumnWidths() {
+        this._percentReferenceWidth = 0;
         // Calculate content-based minimum widths first
         this.calculateContentMinWidths();
         
@@ -740,8 +741,22 @@ class OpenGrid {
         });
     }
 
+    /**
+     * A percentage column width resolved to pixels against the grid's width, so the header and the row cells get
+     * the same value. Left as a percentage it resolves against two different boxes: the header spans the full
+     * width while the rows area is narrower by its vertical scrollbar, and the columns drift apart. The reference
+     * width is taken once and refreshed only in updateColumnWidths, which restyles header and rows together.
+     */
+    resolvePercentWidths(style) {
+        if (!style || !style.includes('%')) return style;
+        if (!this._percentReferenceWidth) this._percentReferenceWidth = this.rootElement.clientWidth;
+        const reference = this._percentReferenceWidth;
+        if (!reference) return style;
+        return style.replace(/(\d+(?:\.\d+)?)%/g, (match, percent) => `${Math.floor(reference * parseFloat(percent) / 100)}px`);
+    }
+
     getColumnStyle(header) {
-        let baseStyle = header.width;
+        let baseStyle = this.resolvePercentWidths(header.width);
         let minWidthConstraint = '';
 
         // Add content-based minimum width if calculated
@@ -750,14 +765,14 @@ class OpenGrid {
         }
 
         // Ensure consistent styling between headers and cells
-        if (header.width.includes('min-width') || header.width.includes('width:')) {
+        if (baseStyle.includes('min-width') || baseStyle.includes('width:')) {
             // Pin flex-basis to an explicit pixel size so header and row cells
             // resolve to the same width. Without this, `flex-basis: auto` uses
             // max-content per item, and a header with a filter icon + resize
             // handle ends up wider than the matching narrow cell (e.g. a
             // numeric column) under the same min-width. Use the larger of the
             // user-specified column width and the measured content minimum.
-            const pxMatch = header.width.match(/(\d+(?:\.\d+)?)px/);
+            const pxMatch = baseStyle.match(/(\d+(?:\.\d+)?)px/);
             const explicitPx = pxMatch ? parseFloat(pxMatch[1]) : 0;
             const basisPx = Math.max(explicitPx, header.contentMinWidth || 0);
             const basisDecl = basisPx > 0 ? `flex-basis: ${basisPx}px; ` : '';
