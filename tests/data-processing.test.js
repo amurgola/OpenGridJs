@@ -107,7 +107,7 @@ describe('OpenGrid Data Processing & Formatters', () => {
 
             const grid = new OpenGrid('test-grid', data, 400, setup);
 
-            const statusCell = container.querySelector('.opengridjs-grid-row .opengridjs-grid-column-item:nth-child(2)');
+            const statusCell = container.querySelector('.opengridjs-grid-row .opengridjs-grid-column-item:nth-child(2) .opengridjs-cell-content');
             expect(statusCell.innerHTML).toBe('<b>Active</b>');
         });
 
@@ -186,7 +186,7 @@ describe('OpenGrid Data Processing & Formatters', () => {
 
             const grid = new OpenGrid('test-grid', data, 400);
 
-            const nameCell = container.querySelector('.opengridjs-grid-row .opengridjs-grid-column-item:nth-child(2)');
+            const nameCell = container.querySelector('.opengridjs-grid-row .opengridjs-grid-column-item:nth-child(2) .opengridjs-cell-content');
             expect(nameCell.innerHTML).toBe('&nbsp;');
         });
 
@@ -197,7 +197,7 @@ describe('OpenGrid Data Processing & Formatters', () => {
 
             const grid = new OpenGrid('test-grid', data, 400);
 
-            const nameCell = container.querySelector('.opengridjs-grid-row .opengridjs-grid-column-item:nth-child(2)');
+            const nameCell = container.querySelector('.opengridjs-grid-row .opengridjs-grid-column-item:nth-child(2) .opengridjs-cell-content');
             expect(nameCell.innerHTML).toBe('&nbsp;');
         });
 

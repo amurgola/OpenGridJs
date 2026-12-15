@@ -29,7 +29,7 @@ class OpenGrid {
         this._measureCanvas = null;
         this._measureCtx = null;
 
-        this.rootElement = document.querySelector(`.${className}`);
+        this.rootElement = OpenGrid.findContainer(className);
         this.rootElement.gridInstance = this;
         this.rootElement.classList.add('opengridjs-grid');
 
@@ -867,6 +867,29 @@ class OpenGrid {
         this.createContextMenu(this.contextMenuItems);
     }
 
+    /**
+     * The grid's container: the element with this class (the original behaviour), or else the element with this
+     * id, as the README's "containerId" describes. Throws a clear error when neither exists.
+     */
+    static findContainer(name) {
+        let byClass = null;
+        try { byClass = document.querySelector(`.${name}`); } catch (e) { /* not a valid class selector: try the id */ }
+        const container = byClass || document.getElementById(name);
+        if (!container) {
+            throw new Error(`OpenGrid: no element with class or id "${name}" to hold the grid`);
+        }
+        return container;
+    }
+
+    /**
+     * Every cell's content sits in one wrapper. The cell itself is a flex box (for vertical centring), and a
+     * formatter that returns mixed content ("text <a>link</a> more") would otherwise become several flex items:
+     * stacked on separate lines with dynamic row heights, run together without spaces with fixed ones.
+     */
+    static cellContent(html) {
+        return `<div class='opengridjs-cell-content'>${html}</div>`;
+    }
+
     addRow(gridRows, rowItem) {
         rowItem.isRendered = true;
         const rowHeight = rowItem.height || this.gridRowPxSize;
@@ -895,7 +918,7 @@ class OpenGrid {
             }
 
             const columnStyle = this.getColumnStyle(header);
-            return `<div class='opengridjs-grid-column-item' style='${columnStyle}'>${found}</div>`;
+            return `<div class='opengridjs-grid-column-item' style='${columnStyle}'>${OpenGrid.cellContent(found)}</div>`;
         }).join('');
     }
 
@@ -1334,7 +1357,7 @@ class OpenGrid {
                 }
                 
                 // Update the content
-                columnItem.innerHTML = displayValue || '&nbsp;';
+                columnItem.innerHTML = OpenGrid.cellContent(displayValue || '&nbsp;');
                 
                 if (animate) {
                     this.animateFieldChange(columnItem, change, highlightDuration);

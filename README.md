@@ -93,12 +93,12 @@ Download the latest release from the [GitHub releases page](https://github.com/a
 ### Constructor Parameters
 
 ```javascript
-new OpenGrid(containerId, data, height, setup, loadMoreFunction)
+new OpenGrid(container, data, height, setup, loadMoreFunction)
 ```
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `containerId` | string | ✅ | ID of the container element |
+| `container` | string | ✅ | Class name or id of the container element (a class is looked for first). Throws if neither exists. |
 | `data` | Array/Function | ✅ | Initial data or async loading function |
 | `height` | number | ✅ | Grid height in pixels |
 | `setup` | Object | ❌ | Configuration options |
@@ -332,6 +332,10 @@ grid.updateRecordData({ id: 1, name: "New Name", status: "Updated" });
 Try the interactive demo at `demo-realtime-updates.html` to see all features in action!
 
 ## 🎨 Styling & Theming
+
+Each cell's content is wrapped in `.opengridjs-cell-content` inside the cell (`.opengridjs-grid-column-item`), so a
+formatter can return mixed HTML (`'see <a href="#x">link</a> and more'`) and it flows as ordinary text. Style cell
+content through that class.
 
 OpenGridJs provides extensive CSS customization options:
 

@@ -321,6 +321,14 @@
   box-sizing: border-box;
 }
 
+/* One wrapper per cell (OpenGrid.cellContent), so mixed formatter output flows as ordinary text inside the
+   flex cell instead of becoming separate flex items. */
+.opengridjs-cell-content {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
 /* ===========================================================================
    Dynamic Row Heights (opt-in via setup.dynamicRowHeight = true)
    =========================================================================== */

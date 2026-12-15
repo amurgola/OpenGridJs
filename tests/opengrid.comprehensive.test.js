@@ -366,8 +366,8 @@ describe('OpenGrid Comprehensive Testing', () => {
     });
 
     test('should handle DOM element not found', () => {
-      expect(openGridSource).toContain('document.querySelector(');
-      expect(openGridSource).toContain('.${className}');
+      const OpenGrid = require('../src/opengrid.js');
+      expect(() => new OpenGrid('no-such-container', [], 300)).toThrow('no element with class or id "no-such-container"');
     });
 
     test('should prevent memory leaks', () => {
